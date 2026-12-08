@@ -26,7 +26,8 @@
   </header>
   <main>
     
-    <h2>I would love to hear from you!</h2>
+  <h2>I would love to hear from you!</h2>
+
     <form action="https://httpbin.org/post" method="post" name="contact">
       <fieldset>
         <legend>Send a message</legend>
@@ -67,6 +68,44 @@
 
         <button type="submit">Send</button>
       </fieldset>
+
+    <section>
+      <h2>Best time to reach me</h2>
+      <p>I'm based in San Diego. Here's my current local time before you send a message.</p>
+      <button type="button" id="format-toggle" hidden>Switch to 24-hour time</button>
+      <local-time data-format="12"></local-time>
+      <noscript>
+        <p>I'm on Pacific Time (UTC−8). Enable JavaScript to see my current local time.</p>
+      </noscript>
+    </section>
+
+    <script src="/local-time.js" defer></script>
+    <script>
+      const toggle = document.getElementById('format-toggle');
+      const widget = document.querySelector('local-time');
+      const storageKey = 'hw6-time-format';
+
+      function getSaved() {
+        try { return localStorage.getItem(storageKey); } catch (e) { return null; }
+      }
+      function save(value) {
+        try { localStorage.setItem(storageKey, value); } catch (e) {}
+      }
+      function applyFormat(format) {
+        widget.setAttribute('data-format', format);
+        toggle.textContent = format === '24' ? 'Switch to 12-hour time' : 'Switch to 24-hour time';
+      }
+
+      applyFormat(getSaved() === '24' ? '24' : '12');
+      toggle.hidden = false;
+
+      toggle.addEventListener('click', () => {
+        const next = widget.getAttribute('data-format') === '24' ? '12' : '24';
+        applyFormat(next);
+        save(next);
+      });
+    </script>
+
     </form>
   </main>
     <footer>

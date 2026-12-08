@@ -251,6 +251,7 @@ small{
    (in gallery page) */
 section > article {
   text-align: center;
+  margin-bottom: 4rem;
 }
 
 /* Descendant combinator: targets p that lives anywhere inside a section
@@ -258,6 +259,23 @@ section > article {
 section p{
   border-left: 2px solid var(--border);
   padding-left: 0.5rem;
+}
+
+local-time {
+  display: block;
+  margin-block: 1rem;
+}
+
+.local-time-box {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.local-time-retry:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 fun-facts {
