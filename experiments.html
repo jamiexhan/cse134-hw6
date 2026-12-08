@@ -1,35 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Experiments | Jamie Han</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js" defer></script>
-</head>
-<body>
-  <header>
-    <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
-    <h1>Experiments</h1>
-    <nav>
-      <ul>
-        <li><a class="nav-links" href="index.html">Home</a></li>
-        <li><a class="nav-links" href="case-studies.html">Case Studies</a></li>
-        <li><a class="nav-links" href="design-work.html">Design Work</a></li>
-        <li><a class="nav-links" href="contact.html">Contact</a></li>
-        <li><a class="nav-links" href="form-no-js.html">Contact No JS</a></li>
-        <li><a class="nav-links" href="form-with-js.html">Contact With JS</a></li>
-        <li><a class="nav-links" href="experiments.html">Experiments</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
+---
+layout: base.html
+title: Experiments
+heading: Experiments
+---
     <h2>Experimentation Portfolio</h2>
-    <p>The tags I will be experimenting with include: template, audio, video, canvas, source</p>
+    <p>The tags I will be experimenting with include: template, audio, video, canvas, source, random fact generator, contact form (no javascript)</p>
 
     <section>
       <h3>Template</h3>
@@ -46,7 +21,7 @@
       <h3>Audio and Source</h3>
       <p>The source file inside an audio player.</p>
       <audio controls>
-        <source src="song.mp3" type="audio/mpeg">
+        <source src="/song.mp3" type="audio/mpeg">
         <p>Your browser does not support the audio element.</p>
       </audio>
     </section>
@@ -55,7 +30,7 @@
       <h3>Video and Source</h3>
       <p>Source file inside video player.</p>
       <video controls width="320" height="180">
-        <source src="gradient.mp4" type="video/mp4">
+        <source src="/gradient.mp4" type="video/mp4">
         <p>Your browser does not support video playback.</p>
       </video>
     </section>
@@ -64,8 +39,63 @@
       <h3>Canvas</h3>
       <p>Surface for graphics to be drawn.</p>
       <canvas id="demo" width="300" height="150">
-      <p>Your browser does not support the canvas element.</p>
+        <p>Your browser does not support the canvas element.</p>
       </canvas>
+    </section>
+
+    <section>
+      <h3>SVG Icon</h3>
+      <p>Learning how to utilize SVG for icons and symbols</p>
+      <svg width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="Planet with a ring, the Cosmo Connect icon">
+          <circle cx="40" cy="40" r="20" fill="none" stroke="black" stroke-width="3"></circle>
+          <ellipse cx="40" cy="40" rx="35" ry="10" fill="none" stroke="black" stroke-width="2"></ellipse>
+          <circle cx="68" cy="20" r="3" fill="black"></circle>
+      </svg>
+    </section>
+
+
+    <section>
+      <h3>Fun Facts Generator</h3>
+      <p>Experimenting with fun facts: random facts through another source.</p>
+      <button type="button" id="compact-toggle">Switch to compact view</button>
+      <fun-facts hidden></fun-facts>
+      <noscript>
+        <p>Enable JavaScript to load live data.</p>
+      </noscript>
+    </section>
+    <script src="/fun-facts.js" defer></script>
+
+    <section>
+      <h3>Contact form with no JavaScript</h3>
+      <p>Using the contact form to show how the browser alone handles validation.</p>
+      <form action="https://httpbin.org/post" method="post" name="contact">
+        <fieldset>
+          <legend>Send a message</legend>
+          <p>
+            <label for="name">Name <span>(required)</span></label>
+            <small id="name-hint">Enter your full name (1 to 100 characters).</small>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-hint" required
+              minlength="1" maxlength="100">
+          </p>
+
+          <p>
+            <label for="email">Email <span>(required)</span></label>
+            <small id="email-hint">Enter your email address.</small>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint" required>
+          </p>
+
+          <p>
+            <label for="comments">Comments <span>(required)</span></label>
+            <small id="comments-hint">Tell me what you'd like to talk about (10 to 10,000 characters).</small>
+            <textarea id="comments" name="comments" rows="5" aria-describedby="comments-hint" required minlength="10"
+              maxlength="10000"></textarea>
+          </p>
+
+          <input type="hidden" name="possible_bot" value="true">
+
+          <button type="submit">Send</button>
+        </fieldset>
+      </form>
     </section>
 
     <section>
@@ -85,17 +115,13 @@
       </math>
       <p>Here <em>E</em> is energy, <em>m</em> is mass, and <em>c</em> is the speed of light.</p>
 
-      <p>MathML couldn't be used by developers because there are browsers out there that were unable to support it. On caniuse.com, Chrome 4-23 and 25-96 cannot enable this feature at all. Edge 12-96 and Safari iOS 3.2-4.3 also doesn't allow this feature. If many of the browsers would show this feature as broken, it would be risky to use MathML. Therefore, javascript libraries would be used instead. However, MathML support has been added recently in Chrome browsers as the feature became easier to implement.</p>
+      <p>MathML couldn't be used by developers because there are browsers out there that were unable to support it. On
+        caniuse.com, Chrome 4-23 and 25-96 cannot enable this feature at all. Edge 12-96 and Safari iOS 3.2-4.3 also
+        doesn't allow this feature. If many of the browsers would show this feature as broken, it would be risky to use
+        MathML. Therefore, javascript libraries would be used instead. However, MathML support has been added recently
+        in Chrome browsers as the feature became easier to implement.</p>
     </section>
-  </main>
 
-  <footer>
-    <p>UC San Diego<br>Expected Graduation: Spring 2027</p>
-    <p>&copy; 2026 Jamie Han</p>
-  </footer>
-  <noscript>
-    <p>This page uses JavaScript to draw the canvas. Everything else can be viewed without it.</p>
-  </noscript>
 
   <script>
     const canvas = document.getElementById("demo");
@@ -108,6 +134,3 @@
     pen.fillStyle = "black";
     pen.fillText("Blue rectangle", 160, 70);
   </script>
-
-</body>
-</html>

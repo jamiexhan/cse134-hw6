@@ -1,38 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Jamie Han</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js" defer></script>
-  <script src="fun-facts.js" defer></script>
-</head>
-
-<body>
-  <header>
-    <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
-    <h1>Jamie Han</h1>
-    <nav>
-      <ul>
-        <li><a class="nav-links" href="index.html">Home</a></li>
-        <li><a class="nav-links" href="case-studies.html">Case Studies</a></li>
-        <li><a class="nav-links" href="design-work.html">Design Work</a></li>
-        <li><a class="nav-links" href="contact.html">Contact</a></li>
-        <li><a class="nav-links" href="form-no-js.html">Contact No JS</a></li>
-        <li><a class="nav-links" href="form-with-js.html">Contact With JS</a></li>
-        <li><a class="nav-links" href="experiments.html">Experiments</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
+---
+layout: base.html
+title: Home
+heading: Jamie Han
+---
     <hello-world></hello-world>
     <h2>A tech savvy creative aspiring to be a <i>UX/UI designer.</i></h2>
 
@@ -63,21 +33,6 @@
       </article>
     </project-card>
 
-    <section>
-      <h2>Fun Facts About Me</h2>
-      <button type="button" id="compact-toggle">Switch to compact view</button>
-      <fun-facts hidden></fun-facts>
-      <noscript>
-        <p>Enable JavaScript to load live data.</p>
-      </noscript>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>UC San Diego<br>Expected Graduation: Spring 2027</p>
-    <p>&copy; 2026 Jamie Han</p>
-  </footer>
   <script>
     class HelloWorld extends HTMLElement {
       connectedCallback() {
@@ -86,6 +41,3 @@
     }
     customElements.define("hello-world", HelloWorld);
   </script>
-</body>
-
-</html>

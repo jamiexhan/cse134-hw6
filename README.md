@@ -37,4 +37,4 @@ and visit both pages:
 - Contact: '/contact/' (EX: localhost:8080/contact/)
 
 ## Shared section
-Edit `_includes/footer.html`, rebuild, and both pages update.
+*REWRITE* Edit `_includes/footer.html`, rebuild, and both pages update.

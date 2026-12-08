@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Jamie Han</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+    <header>
+    <button type="button" id="theme-toggle" hidden>Switch to dark theme</button>
+    <h1>Jamie Han</h1>
+    <nav>
+      <ul>
+        <li><a class="nav-links" href="/index/">Home</a></li>
+        <li><a class="nav-links" href="/case-studies/">Case Studies</a></li>
+        <li><a class="nav-links" href="/design-work/">Design Work</a></li>
+        <li><a class="nav-links" href="/contact/">Contact</a></li>
+        <li><a class="nav-links" href="/experiments/">Experiments</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+        <hello-world></hello-world>
+    <h2>A tech savvy creative aspiring to be a <i>UX/UI designer.</i></h2>
+
+    <section>
+      <h3>ABOUT ME</h3>
+      <p>Hi, my name is Jamie Han. I am a student at UCSD studying Cognitive Science with a specialization in Human
+        Computer Interaction.</p>
+      <p>Currently a UX/UI intern @ Data Science Alliance, a food enthusiast, and a video editor hobbyist <em>really
+          passionate</em> about rhythm based editing.</p>
+    </section>
+
+    <section>
+      <h3>TOOLS I USE</h3>
+      <ul>
+        <li>Figma</li>
+        <li>Adobe Creative Suite</li>
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>GitHub</li>
+      </ul>
+    </section>
+
+    <project-card>
+      <article>
+        <h3>FEATURED PROJECT</h3>
+        <p>Cosmo Connect is a platform for career exploration and mentorship.</p>
+        <a href="project-1.html">Read the full case study.</a>
+      </article>
+    </project-card>
+
+  <script>
+    class HelloWorld extends HTMLElement {
+      connectedCallback() {
+        console.log("Hello World!");
+      }
+    }
+    customElements.define("hello-world", HelloWorld);
+  </script>
+  </main>
+    <footer>
+    <p>UC San Diego<br>Expected Graduation: Spring 2027</p>
+    <p>&copy; 2026 Jamie Han</p>
+  </footer>
+</body>
+</html>
