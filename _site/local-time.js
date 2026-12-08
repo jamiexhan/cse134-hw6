@@ -49,7 +49,7 @@ class LocalTime extends HTMLElement {
   }
 
   render() {
-    if (!this.data || !this.messageEl) return; // nothing to show yet
+    if (!this.data || !this.messageEl) return; 
     const { hour, minute, dayOfWeek } = this.data;
     const mm = String(minute).padStart(2, '0');
     let timeText;
