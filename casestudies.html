@@ -3,12 +3,27 @@ layout: base.html
 title: Case Studies
 heading: UX/UI Case Studies
 ---
+<form id="filter-form" hidden>
+  <label for="topic">Show case studies for:</label>
+  <select id="topic" name="topic">
+    <option value="">All</option>
+    <option value="mobile">Mobile app</option>
+    <option value="web">Web app</option>
+    <option value="product">Product</option>
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<p id="filter-status" role="status"></p>
+<button type="button" id="filter-retry" hidden>Try again</button>
+
 {% for study in collections.caseStudy %}
-<project-card>
-  <article>
+<project-card data-topic="{{ study.data.topic }}">
+    <article>
     <h3>{{ study.data.title }}</h3>
     <p>{{ study.data.summary }}</p>
     <a class="cs-button" href="{{ study.url }}">View the {{ study.data.title }} Case Study</a>
   </article>
 </project-card>
 {% endfor %}
+
+<script src="/filter.js" defer></script>
