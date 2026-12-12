@@ -1,3 +1,20 @@
+## Build and Preview
+- **Node version tested:** v24.18.0
+- **Install dependencies:** `npm install`
+- **Build:** `npx @11ty/eleventy`
+- **Preview locally:** `npx @11ty/eleventy --serve` (opens at http://localhost:8080)
+- **Output folder:** `_site/`
+
+## Rebuild Checks
+**Part 1: shared layout.** The shared layout is `_includes/base.html`, which includes `_includes/header.html` and `_includes/footer.html`. To check: edit a line in `footer.html`, rebuild, and see the change on every page. EX:
+- https://jamiehan-hw6.vercel.app/
+- https://jamiehan-hw6.vercel.app/casestudies/
+- https://jamiehan-hw6.vercel.app/contact/
+
+**Part 2: collection.** The source is the `casestudies/` folder. Each file's front matter (`title`, `summary`, `topic`) provides content for both the index and its detail page, through `casestudies/casestudies.json` and `_includes/casestudies.html`. To check: add a new file in `casestudies/`, rebuild, and see it on the index and at its own URL:
+- Index: https://jamiehan-hw6.vercel.app/casestudies/
+- Example detail page: https://jamiehan-hw6.vercel.app/casestudies/cosmo-connect/ 
+
 ## Portfolio Walkthrough
 
 ### 1. Visitor Task and Design Decisions
