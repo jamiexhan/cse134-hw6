@@ -37,3 +37,22 @@ I gave the AI the loadTime() method from local-time.js, which fetches the time a
 I would probably adopt some of the suggestions, where I would move the API URL and error text into constants at the top of the file, but leave the loading message inline. This is because that message is only used once and the constant would be unnecessary. Since my file is not that big, the problem with having extra top-level names and indirection is not major. If I had to include different time zones on various pages, I would probably use a time zone attribute instead and not use a constant. 
 
 To test if this change is appropriate, I would make sure the contact page still shows the live time. I will then set the dev tools network to offline and confirm an error message and try again button appears (and try again after going back online still works). I would also write the URL constant to be a wrong address and see if it triggers an error. Then, I would be able to see if the constant is active and being used. Lastly, I would see if the 12/24 hour toggle still updates the displayed time through render(). 
+
+### Extra Credit
+On /casestudies/ (https://jamiehan-hw6.vercel.app/casestudies/), a visitor can filter the case studies by topic without reloading the page. The following topics are mobile, web, and product. The result has a shareable URL such as /casestudies/?topic=mobile.
+
+**Submit handler:** In filter.js lines 55-58, `form.addEventListener('submit', ...)` runs when the visitor presses Filter. It calls `event.preventDefault()`, reads the selected topic with `new FormData(form).get('topic')`, and passes it to `loadTopic()`.
+
+**What gets passed to `fetch()`:** `loadTopic()` sends the topic to the course endpoint:
+```js
+const response = await fetch(API_URL, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ inputs: { topic: topic } })
+});
+```
+This code checks response.ok and throws an error if status is not 200. It reads the JSON with response.json() and uses the topic the endpoint shows.
+
+**What updates result:** `showTopic(data.inputs.topic)` in `filter.js` will show and hide cards depending on if they match or not. If a card does not match a topic, it is hidden. If no card matches a topic, it writes a status message saying "No case studies match." `history.pushState()` then updates the URL, and a popstate listener restores the right view when the visitor presses Back or Forward. If the request fails, the catch block shows an error message and the Try again button.
+
+**Outcome of no preventDefault():** `preventDefault()` prevents the page from reloading. Without it, the browser would have a default form submission and navigate to an entire page dedicated to /casestudies/?topic=.... The page would reload and cancel the in-progress `fetch()`. This would interrupt the loading, result, and error messages my code is supposed to provide. It would re-read the URL acter each time I use the filter (and reload). Cards would be filtered but it would not have a single page behavior.
